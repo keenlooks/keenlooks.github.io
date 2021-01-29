@@ -7,6 +7,8 @@ redirect_from:
   - /resume
 ---
 
+Downloadable PDF available [here](https://keanelucas.com/cv/)!
+
 {% include base_path %}
 
 Education
