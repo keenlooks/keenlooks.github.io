@@ -7,7 +7,7 @@ redirect_from:
   - /resume
 ---
 
-Downloadable PDF available <a href="https://keanelucas.com/cv/" target="_blank">here</a>!
+<a href="https://keanelucas.com/cv/" target="_blank">Downloadable PDF available here!</a>
 
 {% include base_path %}
 
