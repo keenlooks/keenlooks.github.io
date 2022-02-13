@@ -5,6 +5,8 @@ permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
+  - /Resume
+  - /CV
 ---
 
 <a href="https://keanelucas.com/cv/" target="_blank">Downloadable PDF available here!</a>
