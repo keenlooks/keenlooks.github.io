@@ -9,7 +9,7 @@ redirect_from:
   - /CV
 ---
 
-[Downloadable PDF available here!](https://keanelucas.com/cv/)
+[Downloadable PDF available here!](https://drive.google.com/file/d/1ptOLPkCVdnmy4BcWU_E8hQVN1ZCfNeCb/view?usp=sharing)
 
 {% include base_path %}
 
