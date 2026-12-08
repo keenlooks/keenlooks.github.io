@@ -258,6 +258,19 @@
     "sameAs": {{ person_links | jsonify }}
   }
 </script>
+{% comment %} The CV page is the Person's profile page: point at the Person above by its @id. {% endcomment %}
+{% if page.url == "/cv/" %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": {{ page.url | prepend: seo_url | append: "#profile" | jsonify }},
+    "url": {{ page.url | prepend: seo_url | jsonify }},
+    "name": {{ seo_title | default: site.title | jsonify }},
+    "mainEntity": { "@id": {{ seo_url | append: "/#person" | jsonify }} }
+  }
+</script>
+{% endif %}
 
 {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}" />

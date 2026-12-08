@@ -1,0 +1,21 @@
+{% comment %}
+  One CV row for a publication or a talk (the same row style for both).
+  Usage: include cv-item.html item=post kind="pub" brief_hide=false
+  Badge: venue_short, else venue, with the year apostrophe spaced the same way
+  everywhere ("AAMAS '22"). Title: the collection title with the
+  "Conference Presentation: " style prefixes removed for display only.
+  Authors: his name in bold (from the <u> mark, else by name). Meta: venue
+  (left out when the badge already says it), location, then ", year" (a year
+  that ends the venue name moves behind a comma, joined to it by a no-break space so
+  a year never starts a line alone). The links form one group that moves to the next line whole. Links: only the ones the
+  front matter has; Slides, Video, Code and Data come from the cv_ keys, which
+  hold links the item's own page body already gives. id: cv-<kind>-<slug>, the
+  anchor the timeline markers point to. data-topics: the cv_topics slugs (the
+  filter reads them). Display only: no publication file's layout changes. Keep
+  this output free of blank lines.
+{% endcomment %}{% assign it = include.item %}{% assign it_title = it.title | remove_first: "Conference Presentation: " | remove_first: "Workshop Presentation: " | markdownify | strip_html | strip %}{% assign it_year = it.date | date: "%Y" %}{% assign it_badge = it.venue_short | default: it.venue | replace: " '", "'" | replace: "'", " '" %}{% assign it_authors = it.authors_short | default: "" %}{% if it_authors contains "<u>" %}{% assign it_authors = it_authors | replace: "<u>", "<strong>" | replace: "</u>", "</strong>" %}{% else %}{% assign it_authors = it_authors | replace: "Keane Lucas", "<strong>Keane Lucas</strong>" | replace: "K. Lucas", "<strong>K. Lucas</strong>" %}{% endif %}{% assign it_venue = it.venue | default: "" %}{% if it.venue_short == nil %}{% assign it_venue = "" %}{% endif %}{% assign it_tail = " " | append: it_year %}{% assign it_vtail = it_venue | slice: -5, 5 %}{% if it_vtail == it_tail %}{% assign it_vlen = it_venue.size | minus: 5 %}{% assign it_venue = it_venue | slice: 0, it_vlen %}{% endif %}{% assign it_meta = it_venue %}{% if it.location %}{% if it_meta != "" %}{% assign it_meta = it_meta | append: ", " %}{% endif %}{% assign it_meta = it_meta | append: it.location %}{% endif %}{% unless it_venue contains it_year %}{% if it_meta != "" %}{% assign it_meta = it_meta | append: ",&nbsp;" %}{% endif %}{% assign it_meta = it_meta | append: it_year %}{% endunless %}{% assign it_esc = it_title | escape %}{% assign it_video_word = "Video" %}{% if it.cv_video contains ".m4v" %}{% assign it_video_word = "Video (m4v)" %}{% endif %}
+<li class="cv-item" id="cv-{{ include.kind }}-{{ it.slug }}" data-kind="{{ include.kind }}" data-topics="{{ it.cv_topics | join: ' ' }}"{% if include.brief_hide %} data-brief-hide{% endif %}>
+  <p class="cv-item__title"><span class="cv-badge">{{ it_badge }}</span> <a href="{{ it.url | relative_url }}">{{ it_title }}</a></p>
+  {% if it_authors != "" %}<p class="cv-item__authors">{{ it_authors }}</p>{% endif %}
+  <p class="cv-item__meta">{{ it_meta }}<span class="cv-item__gap">&#32;</span><span class="cv-item__links"><a href="{{ it.url | relative_url }}" aria-label="Details: {{ it_esc }}">Details</a>{% if it.paperurl %}<a href="{{ it.paperurl }}" aria-label="PDF: {{ it_esc }}">PDF</a>{% endif %}{% if it.bibtex %}<a href="{{ it.bibtex }}" aria-label="BibTeX: {{ it_esc }}">BibTeX</a>{% endif %}{% if it.cv_slides %}<a href="{{ it.cv_slides }}" aria-label="Slides: {{ it_esc }}">Slides</a>{% endif %}{% if it.cv_video %}<a href="{{ it.cv_video }}" aria-label="{{ it_video_word }}: {{ it_esc }}">{{ it_video_word }}</a>{% endif %}{% if it.cv_code %}<a href="{{ it.cv_code }}" aria-label="Code: {{ it_esc }}">Code</a>{% endif %}{% if it.cv_data %}<a href="{{ it.cv_data }}" aria-label="Data: {{ it_esc }}">Data</a>{% endif %}</span></p>
+</li>

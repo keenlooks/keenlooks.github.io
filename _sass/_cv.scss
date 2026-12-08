@@ -1,0 +1,888 @@
+/* ==========================================================================
+   CV PAGE (/cv/, _pages/cv.md)
+   One muted accent, neutral translucent lines and fills, both themes through
+   the custom properties below (light values set in BOTH the manual and the
+   auto context, as the site's theme architecture requires). Small print never
+   goes under 12 px. Print rules live in _print.scss; every screen-only view
+   rule (the two-minute version, the filter, the timeline chart) is scoped to
+   `@media screen` so print always shows the full CV.
+   ========================================================================== */
+
+.cv {
+  --cv-accent: #{$primary-color};
+  --cv-accent-ink: #{$background-color};
+  --cv-muted: #a3a3a3;
+  --cv-line: rgba(127, 127, 127, 0.3);
+  --cv-ctl: #6f6f6f; /* control outlines: at least 3:1 on the page in both themes */
+  --cv-grid: rgba(127, 127, 127, 0.16);
+  --cv-fill: rgba(127, 127, 127, 0.06);
+  --cv-band: rgba(127, 127, 127, 0.07);
+  --cv-tint: #{rgba($primary-color, 0.08)};
+  --cv-flash: #{rgba($primary-color, 0.22)};
+  max-width: 50rem;
+  line-height: 1.55;
+}
+
+html[data-theme="light"] .cv {
+  --cv-accent: #34568a;
+  --cv-accent-ink: #ffffff;
+  --cv-muted: #616161;
+  --cv-ctl: #858585;
+  --cv-tint: #eff4ff;
+  --cv-band: rgba(52, 86, 138, 0.05);
+  --cv-flash: rgba(52, 86, 138, 0.16);
+}
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .cv {
+    --cv-accent: #34568a;
+    --cv-accent-ink: #ffffff;
+    --cv-muted: #616161;
+    --cv-ctl: #858585;
+    --cv-tint: #eff4ff;
+    --cv-band: rgba(52, 86, 138, 0.05);
+    --cv-flash: rgba(52, 86, 138, 0.16);
+  }
+}
+
+/* The header carries the page's h1 (his name), so the layout's "CV"
+   heading is not shown twice. */
+.archive:has(.cv) > .page__title { display: none; }
+
+.cv-print-only { display: none; }
+
+/* Visually hidden, still read. */
+.cv-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The theme eases EVERY property of text elements for 0.2 s (_base.scss,
+   "Global animation transition"). On the CV only colors ease, so switching
+   the view, filtering or landing on an entry never animates sizes or padding
+   (an animated layout also moved a smooth scroll's target as it ran). */
+.cv b, .cv i, .cv strong, .cv em, .cv p, .cv span, .cv figure, .cv img,
+.cv h1, .cv h2, .cv header, .cv a, .cv button {
+  transition-property: color, background-color, border-color, text-decoration-color, opacity, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv *, .cv *::before, .cv *::after { transition: none !important; }
+}
+
+/* JavaScript-only controls: in the HTML from the start (no layout shift),
+   hidden while the head script has not swapped no-js for js. */
+.no-js .cv-js-only { display: none !important; }
+
+/* Header: a document masthead (top rule, larger name, quieter role line).
+   No tinted card and no left accent bar, so it does not read as the
+   homepage's callouts. The eyebrow sits above the photo so the photo's top
+   lines up with the top of the name at every width. */
+.cv-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "eye eye"
+    "photo body"
+    "act act"
+    "links links";
+  column-gap: 1.2rem;
+  align-items: start;
+  margin: 0 0 1rem;
+  padding: 0.8rem 0 0.75rem;
+  border-top: 3px solid currentColor;
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-head__photo {
+  grid-area: photo;
+  width: 96px;
+  height: 96px;
+  margin-top: 0.3rem;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--cv-line);
+}
+.cv-head__body { grid-area: body; min-width: 0; }
+.cv-head__body p, .cv .cv-head__eyebrow { margin: 0; }
+.cv .cv-head__eyebrow {
+  grid-area: eye;
+  margin-bottom: 0.45rem;
+  font-size: unquote("max(12px, 0.72em)");
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cv-muted);
+}
+.cv .cv-head__name {
+  margin: 0 0 0.2rem;
+  font-size: 2.2em;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.cv-head__role { font-weight: 400; font-size: 1.05em; line-height: 1.35; }
+/* The headline's three parts never break inside; a line may break only after a pipe. */
+.cv-head__part { white-space: nowrap; }
+.cv-head__bg { margin-top: 0.3rem !important; font-size: 0.92em; color: var(--cv-muted); line-height: 1.4; }
+.cv-head__actions,
+.cv-head__links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-head__actions { grid-area: act; gap: 0.5rem; margin-top: 0.95rem; }
+.cv-head__links { grid-area: links; column-gap: 1.25rem; margin-top: 0.35rem; }
+.cv-head__actions li,
+.cv-head__links li { margin: 0; }
+.cv .cv-head__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 28px;
+  font-size: unquote("max(13px, 0.86em)");
+  font-weight: 500;
+  color: var(--cv-muted);
+}
+.cv .cv-head__links a:hover,
+.cv .cv-head__links a:focus-visible { color: var(--cv-accent); }
+.cv .cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0.3em 0.9em;
+  font-family: inherit;
+  font-size: unquote("max(13px, 0.85em)");
+  font-weight: 600;
+  line-height: 1.2;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--cv-ctl);
+  border-radius: 999px;
+  background: var(--cv-fill);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.cv .cv-btn:hover,
+.cv .cv-btn:focus-visible { color: var(--cv-accent); border-color: var(--cv-accent); text-decoration: none; }
+.cv .cv-btn i { color: var(--cv-accent); }
+.cv .cv-btn--primary {
+  color: var(--cv-accent-ink);
+  background: var(--cv-accent);
+  border-color: var(--cv-accent);
+}
+.cv .cv-btn--primary i { color: inherit; }
+.cv-btn__svg { flex: 0 0 auto; display: block; }
+.cv .cv-btn--primary:hover,
+.cv .cv-btn--primary:focus-visible { color: var(--cv-accent-ink); filter: brightness(1.1); }
+
+/* View switch (two-minute version / full CV). JS wires it (stage 2). */
+.cv-view {
+  display: inline-flex;
+  margin: 0 0 0.4rem;
+  padding: 3px;
+  border: 1px solid var(--cv-ctl);
+  border-radius: 999px;
+}
+.cv .cv-view__btn {
+  min-height: 2.1rem;
+  margin: 0;
+  padding: 0.2em 0.95em;
+  font-family: inherit;
+  font-size: unquote("max(13px, 0.82em)");
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cv-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cv .cv-view__btn:hover { color: inherit; }
+.cv .cv-view__btn[aria-pressed="true"] { color: var(--cv-accent-ink); background: var(--cv-accent); }
+.cv .cv-view__btn:focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 2px; }
+
+/* Section headings: the .page__content h2 look (rule underneath). */
+.cv h2 {
+  margin: 2.1rem 0 0.9rem;
+  padding-bottom: 0.4em;
+  font-size: 1.3em;
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-view + .cv-sec h2,
+.cv-sec:first-of-type h2 { margin-top: 1.2rem; }
+.cv h2[tabindex="-1"]:focus { outline: none; }
+.cv h2[tabindex="-1"] { scroll-margin-top: 1rem; }
+
+/* Running text: a readable measure, links underlined (prose). */
+.cv-prose, .cv-entry__desc, .cv-talk__body p, .cv-plain { max-width: 32em; }
+.cv p { margin: 0 0 0.7em; }
+.cv .cv-prose a { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+
+/* Experience, education, service: title row, meta row, description. */
+.cv-list, .cv-items { list-style: none; margin: 0; padding: 0; }
+.cv-list { max-width: 32em; }
+.cv-list .cv-entry__desc { max-width: none; }
+.cv-entry { margin: 0 0 1.2rem; }
+.cv-entry:last-child { margin-bottom: 0.6rem; }
+.cv .cv-entry__title {
+  margin: 0;
+  font-size: 1.02em;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.cv .cv-entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1rem;
+  margin: 0.1rem 0 0.25rem;
+  font-size: unquote("max(13px, 0.9em)");
+  line-height: 1.4;
+}
+.cv-entry__org { font-weight: 500; }
+.cv-entry__date { color: var(--cv-muted); font-variant-numeric: tabular-nums; }
+.cv .cv-entry__desc { margin: 0; font-size: 0.96em; }
+
+/* Dates in ONE place. Wide screens: the date in a fixed left column, title,
+   organization and description on the right, the rows spanning the whole
+   column. Phones: the date on its own line directly under the organization. */
+@media screen and (min-width: 700px) {
+  .cv-list { max-width: none; }
+  .cv-entry {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: baseline;
+  }
+  .cv-entry > * { grid-column: 2; }
+  .cv .cv-entry > .cv-entry__meta { display: contents; }
+  .cv-entry__title { grid-row: 1; }
+  .cv-entry__org { grid-column: 2; grid-row: 2; margin: 0.1rem 0 0.25rem; }
+  .cv-entry__date {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: unquote("max(13px, 0.9em)");
+    line-height: 1.4;
+  }
+  .cv-entry__desc { grid-row: 3; }
+  .cv .cv-entry__desc { max-width: 34em; }
+}
+@media screen and (max-width: 699.98px) {
+  .cv .cv-entry__meta { display: block; }
+  .cv-entry__org, .cv-entry__date { display: block; }
+}
+
+/* Arriving at an entry by link: a quiet highlight that fades. The JS adds
+   .cv-flash for the same look when it moves focus to an entry. */
+.cv-entry, .cv-item { scroll-margin-top: 1rem; border-radius: 6px; }
+.cv-entry:target, .cv-item:target, .cv .cv-flash { animation: cv-arrive 2.4s ease-out 1; }
+@keyframes cv-arrive {
+  0%, 25% { background-color: var(--cv-flash); box-shadow: 0 0 0 0.4rem var(--cv-flash); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0.4rem transparent; }
+}
+
+/* Publications, talks and media: one row style. */
+.cv-item { margin: 0 0 1.05rem; }
+.cv .cv-item__title { margin: 0; font-weight: 600; line-height: 1.4; }
+/* The site underlines prose links in .archive p and li with a selector that
+   carries an id (`:not(#goog-wm-sb)`, specificity 1,2,2). Titles, cards,
+   buttons, the link row and the timeline are not prose: the `:not(#cv-x)`
+   below lifts these rules to 1,3,1 so they win without !important.
+   Underline on hover only. */
+.archive .cv .cv-item__title a:not(#cv-x),
+.archive .cv .cv-talk__title a:not(#cv-x),
+.archive .cv .cv-item__links a:not(#cv-x),
+.archive .cv .cv-card__link:not(#cv-x),
+.archive .cv .cv-btn:not(#cv-x),
+.archive .cv .cv-head__links a:not(#cv-x),
+.archive .cv .cv-tl a:not(#cv-x),
+.archive .cv .cv-more-link a:not(#cv-x) { text-decoration: none; }
+.archive .cv .cv-item__title a:not(#cv-x):hover,
+.archive .cv .cv-talk__title a:not(#cv-x):hover,
+.archive .cv .cv-item__links a:not(#cv-x):hover,
+.archive .cv .cv-head__links a:not(#cv-x):hover,
+.archive .cv .cv-more-link a:not(#cv-x):hover { text-decoration: underline; }
+.cv-badge {
+  display: inline-block;
+  margin-right: 0.3em;
+  padding: 0.05em 0.5em;
+  font-size: unquote("max(12px, 0.72em)");
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+  color: var(--cv-accent);
+  border: 1px solid var(--cv-accent);
+  border-radius: 4px;
+  background: var(--cv-tint);
+}
+.cv .cv-item__authors { margin: 0.15rem 0 0; font-size: unquote("max(13px, 0.88em)"); line-height: 1.4; }
+.cv .cv-item__authors strong { font-weight: 700; }
+.cv .cv-item__meta { margin: 0.1rem 0 0; font-size: unquote("max(13px, 0.85em)"); line-height: 1.4; color: var(--cv-muted); }
+.cv-item__gap { word-spacing: 0.5em; }
+.cv-item__links { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.75em; vertical-align: baseline; }
+.cv .cv-item__links a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; white-space: nowrap; font-weight: 600; text-decoration: none; }
+.cv .cv-item__links a:hover { text-decoration: underline; }
+.cv .cv-media__date {
+  margin-left: 0.2em;
+  font-size: unquote("max(13px, 0.85em)");
+  font-weight: 400;
+  color: var(--cv-muted);
+  white-space: nowrap;
+}
+.cv-media .cv-item { margin-bottom: 0.6rem; }
+
+/* Topic filter (JS wires it, stage 2). */
+.cv-filter { margin: -0.2rem 0 1rem; }
+.cv .cv-filter__label {
+  margin: 0 0 0.35rem;
+  font-size: unquote("max(12px, 0.78em)");
+  font-weight: 600;
+  color: var(--cv-muted);
+}
+.cv-filter__chips { margin-right: -0.4rem; text-wrap: balance; }
+.cv .cv-chip {
+  display: inline-block;
+  vertical-align: top;
+  min-height: 2rem;
+  margin: 0 0.4rem 0.4rem 0;
+  padding: 0.2em 0.8em;
+  font-family: inherit;
+  font-size: unquote("max(13px, 0.8em)");
+  font-weight: 600;
+  line-height: 1.2;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--cv-ctl);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.cv .cv-chip:hover { border-color: var(--cv-accent); color: var(--cv-accent); }
+.cv .cv-chip[aria-pressed="true"] { color: var(--cv-accent-ink); background: var(--cv-accent); border-color: var(--cv-accent); }
+.cv .cv-chip:focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 2px; }
+.cv .cv-filter__status {
+  margin: 0.45rem 0 0;
+  font-size: unquote("max(13px, 0.85em)");
+  color: var(--cv-muted);
+}
+.cv .cv-filter__status:empty {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.cv-nomatch { display: none; }
+.cv .cv-nomatch--on { display: block; color: var(--cv-muted); }
+
+/* Recent work: compact report cards (thumbnail at most 96 px tall). */
+.cv-recent {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.cv-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--cv-line);
+  border-radius: 8px;
+  background: var(--cv-fill);
+}
+.cv .cv-card__link { display: block; color: inherit; text-decoration: none; }
+.cv-card__img {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-card__title {
+  display: block;
+  padding: 0.5rem 0.65rem 0.2rem;
+  font-size: unquote("max(13px, 0.84em)");
+  font-weight: 650;
+  line-height: 1.3;
+}
+.cv .cv-card__link:hover .cv-card__title,
+.cv .cv-card__link:focus-visible .cv-card__title { color: var(--cv-accent); text-decoration: underline; }
+.cv-card__text {
+  display: block;
+  padding: 0 0.65rem;
+  font-size: unquote("max(12px, 0.78em)");
+  line-height: 1.4;
+}
+.cv-card__year {
+  display: block;
+  margin-top: auto;
+  padding: 0.3rem 0.65rem 0.5rem;
+  font-size: unquote("max(12px, 0.75em)");
+  color: var(--cv-muted);
+}
+.cv .cv-more-link { margin: 0; font-size: 0.92em; font-weight: 600; }
+.cv .cv-brief-more { margin: 0.4rem 0 0; }
+
+/* Collapsed older material. */
+.cv-more { margin: 0.2rem 0 0.4rem; }
+.cv-more > summary {
+  display: list-item;
+  min-height: 2.5rem;
+  padding: 0.45rem 0;
+  font-size: 0.95em;
+  font-weight: 600;
+  color: var(--cv-accent);
+  cursor: pointer;
+}
+.cv-more > summary::marker { color: var(--cv-accent); }
+.cv-more[open] > summary { margin-bottom: 0.5rem; }
+
+/* Selected talk. */
+.cv-talk { display: grid; gap: 0.9rem; }
+.cv-talk figure { display: block; margin: 0; } /* the theme's figure is a flex row and gives img a 1em bottom margin */
+.cv-talk picture { display: block; }
+.cv-talk img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 8px;
+  border: 1px solid var(--cv-line);
+}
+.cv .cv-talk__title { margin: 0 0 0.1rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.cv .cv-talk__body .cv-item__meta { margin-bottom: 0.5rem; }
+.cv-talk__body p:last-child { margin-bottom: 0; }
+.cv-talk__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+.cv-talk figcaption {
+  font-family: inherit;
+  margin: 0.3rem 0 0;
+  line-height: 1.4;
+  font-size: unquote("max(12px, 0.78em)");
+  color: var(--cv-muted);
+}
+.cv-talk__video .yt-embed { margin: 0; max-width: none; }
+/* Wide screens: the stage photo beside the text, hall photo and video under. */
+@media screen and (min-width: 900px) {
+  .cv-talk { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 1.1rem; align-items: start; }
+  .cv-talk__pair { grid-column: 1 / -1; }
+}
+
+/* Honors, projects: a plain list, muted markers. */
+.cv-plain { margin: 0 0 0.6rem; padding-left: 1.15em; }
+.cv-plain li { margin: 0 0 0.4em; line-height: 1.45; }
+.cv-plain li::marker { color: var(--cv-muted); }
+
+/* ---------- Career at a glance ---------- */
+.cv-glance { position: relative; }
+.cv .cv-skip { margin: 0; }
+.cv .cv-skip a {
+  position: absolute;
+  left: -9999px;
+  top: 0.1rem;
+  padding: 0.35em 0.8em;
+  font-size: unquote("max(13px, 0.85em)");
+  font-weight: 600;
+  color: var(--cv-accent-ink);
+  background: var(--cv-accent);
+  border-radius: 999px;
+}
+.cv .cv-skip a:focus { left: auto; right: 0; outline: 2px solid var(--cv-accent); outline-offset: 2px; }
+.cv-tl__list, .cv-tl__marks { margin: 0; padding: 0; list-style: none; }
+.cv-tl__list li { margin: 0; }
+.cv .cv-tl a { color: inherit; }
+.cv-tl__mark { display: block; box-sizing: border-box; }
+.cv-tl__item--industry { --cv-bar: color-mix(in srgb, var(--cv-accent) 42%, transparent); }
+.cv-tl__item--research { --cv-bar: color-mix(in srgb, var(--cv-accent) 30%, transparent); }
+.cv-tl__item--military { --cv-bar: color-mix(in srgb, var(--cv-accent) 20%, transparent); }
+.cv .cv-tl__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.1rem;
+  row-gap: 0.2rem;
+  margin: 0.45rem 0 0;
+  font-size: unquote("max(12px, 0.74em)");
+  line-height: 1.4;
+  color: var(--cv-muted);
+}
+.cv-key { display: inline-flex; align-items: center; gap: 0.4em; }
+.cv-key::before { content: ""; display: inline-block; box-sizing: border-box; }
+.cv-key--bar::before { width: 18px; height: 10px; border: 1px solid var(--cv-accent); border-radius: 3px; background: color-mix(in srgb, var(--cv-accent) 30%, transparent); }
+.cv-key--deg::before { width: 11px; height: 11px; border: 2px solid var(--cv-accent); border-radius: 50%; }
+.cv-key--pub::before { width: 9px; height: 9px; border-radius: 50%; background: var(--cv-accent); }
+.cv-key--talk::before { width: 8px; height: 8px; margin: 0 1px; transform: rotate(45deg); background: var(--cv-accent); }
+.cv-tl__cap { flex-basis: auto; }
+
+/* Desktop and tablet: a lane chart over a year axis. */
+@media screen and (min-width: 700px) {
+  .cv-tl {
+    --rh: 24px;
+    --P: var(--pn);
+    --T: var(--tn);
+    position: relative;
+    font-size: unquote("max(12px, 0.74em)");
+  }
+  .cv-tl__plot {
+    position: relative;
+    height: calc((8 + var(--P) + var(--T)) * var(--rh));
+    background: linear-gradient(to right, var(--cv-grid) 1px, transparent 1px) 0 0 / calc(100% / var(--years)) 100% repeat-x;
+    border-right: 1px solid var(--cv-grid);
+    border-bottom: 1px solid var(--cv-line);
+  }
+  .cv-tl__lanes, .cv-tl__list { position: absolute; inset: 0; }
+  .cv-tl__band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--t) * var(--rh));
+    height: calc(var(--h) * var(--rh));
+  }
+  .cv-tl__band:nth-child(odd) { background: var(--cv-band); }
+  .cv-tl__band--papers { --t: 8; --h: var(--P); }
+  .cv-tl__band--talks { --t: calc(8 + var(--P)); --h: var(--T); }
+  .cv-tl__lanename {
+    position: absolute;
+    left: 0.4rem;
+    top: calc(var(--lr, 0) * var(--rh));
+    line-height: var(--rh);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--cv-muted);
+  }
+  .cv-tl__item {
+    position: absolute;
+    left: calc(var(--s) * 100%);
+    width: calc((var(--e) - var(--s)) * 100%);
+    top: calc(var(--r) * var(--rh));
+    height: var(--rh);
+  }
+  .cv-tl__link { position: absolute; inset: 0; display: block; line-height: var(--rh); }
+  .cv-tl__text, .cv-tl__marks .cv-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cv-tl__item--bar .cv-tl__mark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
+    height: 16px;
+    min-width: 6px;
+    border: 1px solid var(--cv-accent);
+    border-radius: 3px;
+    background: var(--cv-bar);
+  }
+  .cv-tl__item--point .cv-tl__link { left: -12px; right: auto; width: 24px; }
+  .cv-tl__item--point .cv-tl__mark {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--cv-accent);
+    border-radius: 50%;
+    background: #{$background-color};
+  }
+  .cv-tl__label { position: absolute; top: 0; white-space: nowrap; font-weight: 500; }
+  .cv-tl__link--right .cv-tl__label { left: calc(100% + 5px); }
+  .cv-tl__link--left .cv-tl__label { right: calc(100% + 5px); }
+  .cv-tl__link--inside .cv-tl__label { left: 7px; font-weight: 600; }
+  .cv-tl__item--point .cv-tl__link--right .cv-tl__label { left: calc(100% - 2px); }
+  .cv-tl__item--point .cv-tl__link--left .cv-tl__label { right: calc(100% - 2px); }
+  .cv-tl__link:hover .cv-tl__label { text-decoration: underline; }
+  .cv-tl__item--bar .cv-tl__link:hover .cv-tl__mark { background: color-mix(in srgb, var(--cv-accent) 55%, transparent); }
+  .cv-tl__link:focus-visible, .cv-tl__ptlink:focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 1px; border-radius: 4px; }
+  .cv-tl__sumlink { display: none !important; }
+  .cv-tl__pt {
+    position: absolute;
+    left: calc(var(--x) * 100% - 12px);
+    top: calc((8 + var(--sn)) * var(--rh));
+    width: 24px;
+    height: var(--rh);
+  }
+  .cv-tl__pt--talk { top: calc((8 + var(--P) + var(--sn)) * var(--rh)); }
+  .cv-tl__ptlink { position: absolute; inset: 0; display: block; }
+  .cv-tl__ptlink::before { content: ""; position: absolute; background: var(--cv-accent); }
+  .cv-tl__pt--pub .cv-tl__ptlink::before { left: 7px; top: 7px; width: 10px; height: 10px; border-radius: 50%; }
+  .cv-tl__pt--talk .cv-tl__ptlink::before { left: 7.5px; top: 7.5px; width: 9px; height: 9px; transform: rotate(45deg); border-radius: 1px; }
+  .cv-tl__ptlink:hover::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cv-accent) 35%, transparent); }
+  .cv-tl__axis { position: relative; height: 1.7em; }
+  .cv-tl__axis span {
+    position: absolute;
+    top: 0.25em;
+    left: calc((var(--i) + 0.5) / var(--years) * 100%);
+    transform: translateX(-50%);
+    color: var(--cv-muted);
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* The 900 px column (80em and wider) fits the markers in fewer slots. */
+@media screen and (min-width: 80em) {
+  .cv-tl { --P: var(--pw); --T: var(--tw); }
+  .cv-tl__pt { top: calc((8 + var(--sw)) * var(--rh)); }
+  .cv-tl__pt--talk { top: calc((8 + var(--P) + var(--sw)) * var(--rh)); }
+}
+
+/* Phones: the same list as a vertical rail, newest first, one compact row
+   per role or degree; the paper and talk markers become one summary row. */
+@media screen and (max-width: 699.98px) {
+  .cv-tl__lanes, .cv-tl__axis, .cv-tl__label, .cv-tl__marks, .cv .cv-tl__key { display: none; }
+  .cv-tl__list { position: relative; }
+  .cv-tl__list::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: var(--cv-line);
+  }
+  .cv-tl__link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    column-gap: 0.7rem;
+    align-items: center;
+    min-height: 44px;
+    padding: 3px 0;
+    box-sizing: border-box;
+  }
+  .cv-tl__mark {
+    width: 12px;
+    height: 12px;
+    margin-left: 1px;
+    border: 2px solid var(--cv-accent);
+    border-radius: 50%;
+    background: var(--cv-accent);
+  }
+  .cv-tl__item--point .cv-tl__mark { background: $background-color; }
+  .cv-tl__sum .cv-tl__mark { border-radius: 2px; transform: rotate(45deg) scale(0.85); }
+  .cv-tl__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.6rem;
+    line-height: 1.3;
+  }
+  .cv-tl__dates {
+    font-size: unquote("max(12px, 0.8em)");
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--cv-muted);
+  }
+  .cv-tl__lane {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    font-size: 12px;
+    color: var(--cv-muted);
+  }
+  .cv-tl__rail { grid-column: 1 / -1; grid-row: 2; font-size: 0.9em; font-weight: 600; }
+  .cv-tl__sum .cv-tl__rail { grid-row: 1; }
+  .cv-tl__sum .cv-tl__rail { color: var(--cv-accent); }
+  .cv-tl__link:focus-visible { outline: 2px solid var(--cv-accent); outline-offset: 2px; border-radius: 4px; }
+}
+html[data-theme="light"] .cv-tl__item--point .cv-tl__mark { background: #fff; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme="dark"]) .cv-tl__item--point .cv-tl__mark { background: #fff; }
+}
+
+/* ---------- Two-minute version: ONE class on .cv, attribute selectors ----------
+   [data-brief] marks the sections the short version shows; [data-brief-hide]
+   marks parts of those sections it leaves out. Screen only: print is always the
+   full CV. */
+.cv-brief-only { display: none; }
+@media screen {
+  .cv--brief .cv-sec:not([data-brief]),
+  .cv--brief [data-brief-hide] { display: none !important; }
+  .cv--brief .cv-full-only { display: none; }
+  .cv--brief .cv-brief-only { display: block; }
+  .cv--brief span.cv-brief-only { display: inline; }
+  .cv--brief h2 { margin-top: 1.6rem; }
+  /* Anything the filter (or another JS control) hides takes this class. */
+  .cv .cv-off { display: none !important; }
+  /* Timeline markers of papers and talks outside the active topic. */
+  .cv .cv-tl__pt.cv-dim { opacity: 0.28; }
+}
+/* The filter's "showing all" line after a clear: read, takes no room. */
+.cv .cv-filter__status--quiet {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The two-minute version on the 900 px column reads as a one-page summary:
+   the selected talk beside the recent publications, education beside the
+   honors (each pair is adjacent in the DOM once the hidden sections drop out). */
+@media screen and (min-width: 80em) {
+  .cv.cv--brief {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.25rem;
+    align-items: start;
+  }
+  .cv--brief > * { grid-column: 1 / -1; }
+  .cv--brief > .cv-view { justify-self: start; }
+  .cv--brief > [aria-labelledby="cv-recent"],
+  .cv--brief > [aria-labelledby="cv-experience"],
+  .cv--brief > [aria-labelledby="cv-talk"],
+  .cv--brief > [aria-labelledby="cv-pubs"],
+  .cv--brief > [aria-labelledby="cv-education"],
+  .cv--brief > [aria-labelledby="cv-honors"] { grid-column: auto; }
+  .cv--brief .cv-talk { grid-template-columns: minmax(0, 1fr); }
+  .cv--brief [aria-labelledby="cv-education"] .cv-entry { grid-template-columns: 3em minmax(0, 1fr); column-gap: 1rem; }
+  /* Recent work beside Experience: the cards become rows, figure at the left. */
+  .cv--brief .cv-recent { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+  .cv--brief .cv-card {
+    position: relative;
+    display: block;
+    min-height: calc(72px + 1.1rem);
+    padding: 0.55rem 0.65rem 0.55rem calc(104px + 1.3rem);
+  }
+  .cv--brief .cv-card__img {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.65rem;
+    width: 104px;
+    height: 72px;
+    border: 1px solid var(--cv-line);
+    border-radius: 5px;
+  }
+  .cv--brief .cv-card__title, .cv--brief .cv-card__text, .cv--brief .cv-card__year { padding: 0; }
+  .cv--brief .cv-card__title { padding-bottom: 0.15rem; }
+  /* In the half column the date sits under the organization, as on phones. */
+  .cv.cv--brief [aria-labelledby="cv-experience"] .cv-entry { display: block; }
+  .cv.cv--brief [aria-labelledby="cv-experience"] .cv-entry > .cv-entry__meta { display: block; margin: 0.1rem 0 0.3rem; }
+  .cv.cv--brief [aria-labelledby="cv-experience"] .cv-entry__org,
+  .cv.cv--brief [aria-labelledby="cv-experience"] .cv-entry__date { display: block; margin: 0; }
+  .cv.cv--brief [aria-labelledby="cv-experience"] .cv-entry__desc { max-width: none; }
+}
+
+@media screen and (max-width: 600px) {
+  .cv-head {
+    grid-template-areas:
+      "eye eye"
+      "photo name"
+      "photo role"
+      "bg bg"
+      "act act"
+      "links links";
+    column-gap: 0.85rem;
+    padding: 0.7rem 0 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+  /* The photo sits beside the name and role; the background line runs the full width. */
+  .cv-head__body { display: contents; }
+  .cv .cv-head__name { grid-area: name; }
+  .cv-head__role { grid-area: role; }
+  .cv-head__bg { grid-area: bg; margin-top: 0.6rem !important; }
+  .cv-head__links { margin-top: 0.15rem; }
+  .cv-head__photo { width: 72px; height: 72px; margin-top: 0.2rem; }
+  .cv .cv-head__name { font-size: 1.75em; }
+  .cv-head__role { font-size: 1em; }
+  .cv-head__actions { gap: 0.4rem; margin-top: 0.8rem; }
+  .cv .cv-btn { padding: 0.3em 0.75em; min-height: 44px; }
+  .cv .cv-head__links a { min-height: 44px; }
+  .cv .cv-view__btn { min-height: 38px; }
+  .cv-view { display: flex; }
+  .cv .cv-view__btn { flex: 1 1 0; }
+  /* Phones: the hall photo and the video stack, so the video is full width. */
+  .cv-talk__pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv .cv-btn { transition: none; }
+  .cv-entry:target, .cv-item:target, .cv .cv-flash { animation: none; }
+}
+
+/* The narrowest phones (360 px): the three header pills still fit on one row. */
+@media screen and (max-width: 380px) {
+  .cv-head__actions { gap: 0.35rem; }
+  .cv .cv-head__actions .cv-btn { gap: 0.3em; padding: 0.3em 0.5em; font-size: 13px; }
+}
+
+/* Phones: report cards become rows with a small square figure at the left. */
+@media screen and (max-width: 600px) {
+  .cv-recent { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .cv-card {
+    position: relative;
+    display: block;
+    min-height: calc(64px + 1rem);
+    padding: 0.5rem 0.6rem 0.5rem calc(64px + 1.2rem);
+    line-height: 1.2;
+  }
+  .cv-card__img {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.6rem;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--cv-line);
+    border-radius: 6px;
+  }
+  .cv-card__title { padding: 0 0 0.15rem; }
+  .cv-card__text { display: inline; padding: 0; line-height: 1.4; }
+  .cv-card__year { display: inline; padding: 0; line-height: 1.4; white-space: nowrap; }
+  .cv-card__year::before { content: "\00b7\00a0"; margin-left: 0.3em; }
+}
+
+/* Phones: a slightly tighter vertical rhythm. */
+@media screen and (max-width: 600px) {
+  .cv { line-height: 1.48; }
+  .cv h2 { margin: 1.1rem 0 0.6rem; }
+  .cv-entry { margin-bottom: 0.85rem; }
+  .cv-item { margin-bottom: 0.65rem; }
+  .cv-talk { gap: 0.7rem; }
+  .cv-plain li { margin-bottom: 0.3em; }
+}
+
+/* Touch: the small link rows get at least 24 px tall targets. */
+@media (pointer: coarse) {
+  .cv .cv-item__links a,
+  .cv .cv-more-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+}
+
+/* Forced colors (Windows high contrast): backgrounds are dropped, so the
+   marks drawn only by a background get a system color, and the pressed
+   switch button and chip show as Highlight. */
+@media (forced-colors: active) {
+  .cv-tl__ptlink::before, .cv-key--pub::before, .cv-key--talk::before,
+  .cv-tl__mark, .cv-key--bar::before, .cv-key--deg::before {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+    border-color: CanvasText !important;
+  }
+  .cv-tl__item--point .cv-tl__mark, .cv-key--deg::before, .cv-key--bar::before { background: Canvas !important; }
+  /* no text backplate over the bars' outlines */
+  .cv-tl__label { forced-color-adjust: none; color: LinkText; }
+  /* the chart's bars carry their label inside: hollow there; the phone rail's role dots stay filled */
+  @media (min-width: 700px) { .cv-tl__item--bar .cv-tl__mark { background: Canvas !important; } }
+  .cv .cv-view__btn[aria-pressed="true"], .cv .cv-chip[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+}

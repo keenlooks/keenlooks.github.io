@@ -18,6 +18,9 @@ citation: "Ritwik Gupta, Bryce Goodman, Nirav Patel, Ricky Hosfelt, Sandra Sajee
 paperurl: 'https://openaccess.thecvf.com/content_CVPRW_2019/papers/cv4gc/Gupta_Creating_xBD_A_Dataset_for_Assessing_Building_Damage_from_Satellite_CVPRW_2019_paper.pdf'
 bibtex: /files/creating-xbd.bib
 description: "xBD, a large-scale satellite imagery dataset for assessing building damage after disasters, with about 700,000 annotated buildings from 15 countries."
+cv_topics: [evaluation]
+cv_code: "https://github.com/DIUx-xView/xView2_baseline"
+cv_data: "https://xview2.org/dataset"
 ---
 
 We present a preliminary report for xBD, a new large-scale dataset for the advancement of change detection and building damage assessment for humanitarian assistance and disaster recovery research. Logistics, resource planning, and damage estimation are difficult tasks after a disaster, and putting first responders into post-disaster situations is dangerous and costly. Using passive methods, such as analysis on satellite imagery, to perform damage assessment saves manpower, lowers risk, and expedites an otherwise dangerous process. xBD provides pre- and post-event multi-band satellite imagery from a variety of disaster events with building polygons, classification labels for damage types, ordinal labels of damage level, and corresponding satellite metadata. Furthermore, the dataset contains bounding boxes and labels for environmental factors such as water, smoke, and lava. xBD will be the largest building damage assessment dataset to date, containing ~700,000 building annotations across over 5,000 km² of imagery from 15 countries.

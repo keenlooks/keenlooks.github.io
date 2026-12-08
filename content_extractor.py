@@ -10,6 +10,10 @@ import re
 
 # Placeholder files shipped with the academicpages template, never Keane's work
 TEMPLATE_SAMPLE_PDFS = {'paper1.pdf', 'paper2.pdf', 'paper3.pdf'}
+# PDFs given to the bot in full (every other PDF is cut to its first 1,000 characters):
+# the CV, printed from /cv/, is the bot's only source for most experience, education,
+# honors and service facts.
+FULL_TEXT_PDFS = {'keane-lucas-cv.pdf'}
 
 # The only _config.yml keys the bot needs (the rest is theme plumbing: comment
 # providers, staticman, the exclude list, the analytics id)
@@ -262,8 +266,9 @@ class ContentExtractor:
         # Define research areas directly
         research_areas = """
         - Frontier AI cyber capabilities (current focus, at Anthropic's Frontier Red Team)
-          * Benchmarks and evaluations for autonomous vulnerability discovery and exploit
-            development (e.g., ExploitBench, ExploitGym, SCONE-bench)
+          * Evaluations for autonomous vulnerability discovery and exploit development. Keane
+            helps support the ExploitBench benchmark as a collaborator; its authors are the primary
+            authors, so never say he built, created or led it. Do not credit him with ExploitGym or SCONE-bench.
           * Measuring LLM performance in cyber competitions (CTFs) and on realistic cyber ranges
           * Defensive applications of AI through partnerships (e.g., Mozilla, PNNL)
         - Machine learning for malware detection (PhD work)
@@ -286,7 +291,7 @@ class ContentExtractor:
         frontier_red_team_posts = """
         - "LLMs are making formal software verification feasible at a much larger scale" (2026): https://www.anthropic.com/research/formal-verification - Keane's latest post (October 2026): Claude formally proved security properties in the compiled code of 123 open-source libraries, and along the way found bugs that had eluded detection for years
         - "Measuring LLMs' Impact on N-day Exploits" (2026): https://www.anthropic.com/research/n-days - measuring how well frontier models can develop exploits for publicly disclosed but unpatched (N-day) vulnerabilities; Mythos Preview reproduced a SpiderMonkey/Firefox proof-of-concept crash in about 12 minutes
-        - "Measuring LLMs' Ability to Develop Exploits" (2026): https://www.anthropic.com/research/exploit-evals - benchmarks (ExploitBench, ExploitGym, SCONE-bench) for measuring how well frontier models build end-to-end software and smart-contract exploits
+        - "Measuring LLMs' Ability to Develop Exploits" (2026): https://www.anthropic.com/research/exploit-evals - a post on measuring how well frontier models build end-to-end software exploits, on academic benchmarks such as ExploitBench, run in collaboration with its authors (Keane helped support the ExploitBench work as a collaborator; its authors are the primary authors. Do not credit him with ExploitGym or SCONE-bench.)
         - "Assessing Claude Mythos Preview's Cybersecurity Capabilities" (2026): https://www.anthropic.com/research/mythos-preview - evaluating a frontier model's ability to autonomously discover and exploit zero-day and N-day vulnerabilities
         - "Partnering with Mozilla to Improve Firefox's Security" (2026): https://www.anthropic.com/news/mozilla-firefox-security - collaboration in which Claude Opus 4.6 found 22 vulnerabilities in Firefox
         - "Reverse Engineering Claude's CVE-2026-2796 Exploit" (2026): https://www.anthropic.com/research/exploit - deep dive into an exploit Claude developed for a Firefox vulnerability
@@ -358,7 +363,7 @@ class ContentExtractor:
         {talks}
 
         PDF Content:
-        {chr(10).join(f'Document: {doc["title"]}\nSummary: {doc["content"][:1000]}...' for doc in self.content["pdf_content"].values())}
+        {chr(10).join(f'Document: {doc["title"]}\nFull text: {doc["content"]}' if name in FULL_TEXT_PDFS else f'Document: {doc["title"]}\nSummary: {doc["content"][:1000]}...' for name, doc in self.content["pdf_content"].items())}
 
         Background:
         {json.dumps(self.content["personal"].get("config", {}), indent=2)}
@@ -370,7 +375,7 @@ class ContentExtractor:
         - His current work (the Frontier Red Team posts above) is his most recent and most impactful; lead with it when summarizing what Keane does, with the PhD-era publications as background
         - He is open to collaboration on measuring and understanding the capabilities of frontier AI systems, their implications for society, and how to ensure they are aligned with human values
         - His DEF CON 33 talk "Claude: Climbing a CTF Scoreboard Near You" was featured in the DEF CON 33 Hackers' Almanack; media coverage includes Axios, Fortune, and Wired
-        - PDF Toolbench (/pdftools/) OCR ("Make searchable") recognises 22 languages: Arabic, Chinese (Simplified), Chinese (Traditional), Dutch, English, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Thai, Turkish, Ukrainian and Vietnamese; the searchable text layer it adds works for any of them
+        - PDF Toolbench (/pdftools/) OCR ("Make searchable") recognizes 22 languages: Arabic, Chinese (Simplified), Chinese (Traditional), Dutch, English, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Thai, Turkish, Ukrainian and Vietnamese; the searchable text layer it adds works for any of them
 
 
         Instructions:

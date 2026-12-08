@@ -1,0 +1,12 @@
+{% comment %}
+  A newest-first list of CV rows: the first `show` items visible, the rest
+  (older material) inside a <details> that print expands.
+  Usage: include cv-items.html items=array show=5 noun="papers" kind="pub" brief=3
+  `kind` names the row ids (cv-pub-..., cv-talk-...) and the data-list hooks;
+  `brief` = how many rows the two-minute view keeps (the others and the fold
+  carry data-brief-hide; leave it out for a section the short view hides).
+  Keep this output free of blank lines.
+{% endcomment %}{% assign cv_words = "zero,one,two,three,four,five,six,seven,eight,nine" | split: "," %}{% assign cv_rest = include.items.size | minus: include.show %}{% assign cv_keep = include.brief | default: 999 %}
+<ol class="cv-items" data-list="{{ include.noun }}">{% for post in include.items limit: include.show %}{% if forloop.index > cv_keep %}{% assign cv_bh = true %}{% else %}{% assign cv_bh = false %}{% endif %}{% include cv-item.html item=post kind=include.kind brief_hide=cv_bh %}{% endfor %}</ol>
+{% if cv_rest > 0 %}{% assign cv_older = include.items | slice: include.show, cv_rest %}{% assign cv_first = cv_older | last %}{% assign cv_last = cv_older | first %}{% assign cv_y1 = cv_first.date | date: "%Y" %}{% assign cv_y2 = cv_last.date | date: "%Y" %}{% if cv_rest < 10 %}{% assign cv_n = cv_words[cv_rest] | capitalize %}{% else %}{% assign cv_n = cv_rest %}{% endif %}<details class="cv-more" data-fold="{{ include.noun }}"{% if include.brief %} data-brief-hide{% endif %}><summary>{{ cv_n }} earlier {{ include.noun }}, {% if cv_y1 == cv_y2 %}{{ cv_y1 }}{% else %}{{ cv_y1 }} to {{ cv_y2 }}{% endif %}</summary><ol class="cv-items" data-list="{{ include.noun }}">{% for post in cv_older %}{% include cv-item.html item=post kind=include.kind brief_hide=true %}{% endfor %}</ol></details>{% endif %}
+<p class="cv-nomatch" data-nomatch="{{ include.noun }}"></p>

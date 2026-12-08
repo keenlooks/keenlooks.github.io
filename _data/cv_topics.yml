@@ -1,0 +1,16 @@
+# Topic vocabulary for the CV's paper-and-talk filter (/cv/, _pages/cv.md).
+# Each publication and talk names its topics in front matter (`cv_topics: [slug, ...]`).
+# The slugs are what the page and the URL (#topic=<slug>) use; the names are what
+# visitors read and are the owner's to rename. Every item has at least one topic and
+# every topic has at least two items; the reason for each assignment is recorded in
+# _tests/cv-phase2-2026-11-24/build/run.md.
+- slug: adversarial-ml
+  name: Adversarial machine learning
+- slug: malware
+  name: Malware detection
+- slug: evaluation
+  name: Datasets and evaluation
+- slug: llms
+  name: LLMs in security
+- slug: cooperative-ai
+  name: Cooperative AI

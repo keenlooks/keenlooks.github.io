@@ -61,3 +61,177 @@
     color: #25406b !important;
   }
 }
+
+/*
+   CV page (/cv/): prints as a CV. Scoped to `.cv` (and to the page that holds
+   it via :has), so no other page's print changes. Header card keeps name,
+   title and a printed contact line; screen-only parts (buttons, figures, the
+   video) are dropped; collapsed <details> sections are expanded; no entry is
+   split between its title and its description.
+   ========================================================================== */
+
+@media print {
+  html:has(.cv) #main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    animation: none; /* the 0.65 s fade-in printed blank pages when printing at once */
+  }
+
+  html:has(.cv) .archive {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  html:has(.cv) .masthead,
+  html:has(.cv) .page__footer,
+  html:has(.cv) .sidebar,
+  html:has(.cv) .breadcrumbs {
+    display: none !important;
+  }
+
+  .cv {
+    max-width: none;
+    font-size: 9.6pt;
+    line-height: 1.38;
+  }
+
+  .cv .cv-print-only { display: block; }
+
+  .cv-head {
+    display: block;
+    margin: 0 0 8pt;
+    padding: 0 0 6pt;
+    border: 0;
+    border-bottom: 1.5pt solid #25406b;
+    border-radius: 0;
+  }
+
+  .cv-head__photo,
+  .cv-head__eyebrow,
+  .cv-head__actions,
+  .cv-head__links,
+  .cv-view,
+  .cv-glance,
+  .cv-filter,
+  .cv-nomatch,
+  .cv-brief-only,
+  .cv-recent img,
+  .cv-talk__hero,
+  .cv-talk__pair,
+  .cv-more-link,
+  .cv-item__links,
+  .cv-more > summary {
+    display: none !important;
+  }
+
+  .cv .cv-head__name { margin: 0; font-size: 20pt; }
+  .cv-head__role { font-size: 11pt; }
+  .cv-head__bg { font-size: 9.6pt; }
+  .cv .cv-head__contact { margin-top: 2pt; font-size: 9.6pt; }
+
+  .cv h2 {
+    margin: 10pt 0 4pt;
+    padding-bottom: 2pt;
+    font-size: 11.5pt;
+    border-bottom: 0.75pt solid #999;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-sec:first-of-type h2 { margin-top: 0; }
+
+  .cv-prose,
+  .cv-entry__desc,
+  .cv-talk__body p,
+  .cv-plain,
+  .cv-list { max-width: none; }
+
+  .cv p { margin: 0 0 3pt; }
+
+  .cv-entry,
+  .cv-item,
+  .cv-card,
+  .cv-plain li,
+  .cv-talk__body {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-entry { margin: 0 0 5pt; }
+  .cv-item { margin: 0 0 4pt; }
+
+  .cv .cv-entry__meta { margin: 0 0 1pt; font-size: 9pt; }
+  .cv .cv-item__authors,
+  .cv .cv-item__meta { font-size: 9pt; }
+
+  .cv-badge {
+    border: 0.75pt solid #25406b !important;
+    font-size: 7.5pt;
+  }
+
+  /* Recent work prints as a short list, not a grid of cards. */
+  .cv-recent {
+    display: block;
+    margin: 0;
+  }
+
+  .cv-card {
+    display: block;
+    margin: 0 0 3pt;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cv .cv-card__link,
+  .cv-card__title,
+  .cv-card__text,
+  .cv-card__year {
+    display: inline;
+    padding: 0;
+    font-size: 9.6pt;
+  }
+
+  .cv-card__text::before { content: " "; }
+  .cv-card__year::before { content: " ("; }
+  .cv-card__year::after { content: ")"; }
+
+  .cv-talk { display: block; }
+
+  .cv-more { margin: 0; }
+  .cv-more::details-content {
+    content-visibility: visible;
+    display: contents;
+  }
+
+  .cv-plain li { margin: 0 0 2pt; }
+
+  .cv a { text-decoration: none !important; }
+
+  /* Phase 2: the timeline, the view switch, the filter chips and the Ask
+     button never print; whatever the screen shows (two-minute version, a
+     topic filter, folds), every section and row prints. The two-minute and
+     filter rules are screen-only in _cv.scss; these undo the rest. */
+  .cv .cv-full-only { display: inline; }
+  .cv-entry:target, .cv-item:target, .cv .cv-flash { animation: none; }
+  .cv-media .cv-item { margin: 0 0 2pt; }
+  .cv-media .cv-item__title { font-weight: 400; }
+  /* Media prints as phase 1 did: "Outlet: headline (date)". */
+  .cv .cv-media .cv-badge {
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: 0;
+    vertical-align: baseline;
+  }
+  .cv .cv-media .cv-badge::after { content: ":"; }
+  .cv .cv-media__date { margin-left: 0; font-size: inherit; color: inherit; }
+  .cv .cv-media__date::before { content: "("; }
+  .cv .cv-media__date::after { content: ")"; }
+}

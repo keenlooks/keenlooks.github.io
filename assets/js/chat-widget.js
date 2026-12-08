@@ -5,6 +5,17 @@
 const CHAT_WIDGET_SRC = (document.currentScript && document.currentScript.src) ||
     (location.origin + '/assets/js/chat-widget.js');
 
+// Public hook for pages (the CV's "Ask about this CV"): window.KLChat.open(opts)
+// opens the panel as the bar click does. opts.suggestions (up to three strings,
+// each at most 80 characters, shown as text) become the suggestion chips for
+// this visit, shown even when a conversation exists; a chip sends exactly its
+// text through the normal send path. opts.returnFocus (an element, else the
+// element focused at the call) gets focus back when the panel is closed from
+// inside. Calls made before the widget has started are queued. Pages that never
+// call it see no change.
+const KLCHAT_QUEUE = [];
+window.KLChat = { open: function (opts) { KLCHAT_QUEUE.push([opts, document.activeElement]); } };
+
 document.addEventListener('DOMContentLoaded', function() {
     // marked (Markdown for the replies) is vendored in assets/js/markedlib/
     // (12.0.1, MIT) and loaded only when a reply or a stored conversation has
@@ -524,6 +535,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let isLoading = false;
     let inflight = null;                      // AbortController of the question being answered
     let chatLog = [];                         // [{ role: 'user' | 'assistant', text }]
+    let hookOpener = null;                    // set only by window.KLChat.open
 
     const widget = document.getElementById('chat-widget');
     const content = widget.querySelector('.chat-content');
@@ -905,7 +917,13 @@ document.addEventListener('DOMContentLoaded', function() {
         setFullscreen(false);
         setOpen(false);
         // Focus goes back to the toggle that opens the chat, not to <body>
-        if (focusWasInside) minimizeButton.focus();
+        // (or to the page control that opened it through window.KLChat)
+        const opener = hookOpener;
+        hookOpener = null;
+        if (focusWasInside) {
+            if (opener && opener.isConnected && opener.getClientRects().length) opener.focus();
+            else minimizeButton.focus();
+        }
     }
 
     function toggleFullscreen() {
@@ -1152,4 +1170,38 @@ document.addEventListener('DOMContentLoaded', function() {
             e.stopPropagation();
         }
     });
+
+    // window.KLChat (see the top of this file)
+    function hookOpen(opts, active) {
+        const list = [];
+        const given = opts && Array.isArray(opts.suggestions) ? opts.suggestions : [];
+        for (let i = 0; i < given.length && list.length < 3; i++) {
+            const t = typeof given[i] === 'string' ? given[i].trim() : '';
+            if (t && t.length <= 80) list.push(t);
+        }
+        const back = opts && opts.returnFocus instanceof Element ? opts.returnFocus : active;
+        openChat();
+        hookOpener = back instanceof Element && back !== document.body && !widget.contains(back) ? back : null;
+        if (!list.length) return;
+        restoreOnce().then(() => {
+            // leave out a question the visitor has already asked
+            const asked = new Set(chatLog.filter(m => m.role === 'user').map(m => String(m.text).trim()));
+            const shown = list.filter(t => !asked.has(t));
+            if (!shown.length) { suggestionsDiv.textContent = ''; suggestionsDiv.style.display = 'none'; return; }
+            suggestionsDiv.textContent = '';
+            shown.forEach(t => {
+                const chip = document.createElement('button');
+                chip.className = 'suggestion-chip';
+                chip.textContent = t;
+                chip.addEventListener('click', () => { sendMessage(chip.textContent.trim()); });
+                suggestionsDiv.appendChild(chip);
+            });
+            suggestionsDiv.style.display = '';
+            // same rule as the restore: a conversation opens at its newest
+            // message, a new one at the top of the greeting
+            messagesDiv.scrollTop = chatLog.length ? messagesDiv.scrollHeight : 0;
+        });
+    }
+    window.KLChat = { open: function (opts) { hookOpen(opts, document.activeElement); } };
+    KLCHAT_QUEUE.splice(0).forEach(call => hookOpen(call[0], call[1]));
 });

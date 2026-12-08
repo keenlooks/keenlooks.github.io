@@ -1,0 +1,157 @@
+# "Career at a glance" on /cv/ (_includes/cv-timeline.html draws it).
+# One item per role or degree, newest first (this order is the phone rail's order).
+#   id     the anchor of the entry it points to on the page
+#   dates  the EXACT date text that entry shows, character for character
+#   start/end  decimal years used ONLY for drawing a bar; `end: present` = the build date
+#   at     a point (degrees), instead of start/end
+# Drawing convention (the chart's caption says so): Winter YYYY/YY = YYYY.92 to YY.17,
+# Spring = .20 to .40, Summer = .45 to .65, Fall = .70 to .90, a month = (month - 1) / 12,
+# "to Present" = the build date, a bare degree year = a point at that year's .40,
+# "Fall 2019 to 2024" ends at 2024.40.
+#   lane   one of `lanes` below; row = the chart row (0 at the top, 24 px apart)
+#   label  the short name drawn beside or inside the bar on wide screens
+#   side   where that label sits: inside the bar, or left / right of it
+#   rail   the short "title, organization" line of the phone rail (the full title and
+#          organization are always in the item's text for screen readers)
+# The Deputy Flight Commander role is NOT drawn: its dates are an open question with the owner.
+# The PhD has ONE entry: the Carnegie Mellon bar (cv-exp-cmu, labeled "PhD, ..."); it has no
+# separate degree point (removed 2026-12-07, the owner saw it twice). The Education section
+# of the page still lists the PhD. The Degrees lane keeps two rows: its lane name sits on the
+# first row, where the B.S. point (2014) would collide with it, so B.S. and M.S. Information
+# Security share the second row and M.S. Machine Learning (2024) sits on the first.
+first_year: 2014
+lanes:
+  - { key: industry, name: Industry, top: 0, rows: 1, label_row: 0 }
+  - { key: research, name: Research, top: 1, rows: 2, label_row: 1 }
+  - { key: military, name: Military and government, top: 3, rows: 3, label_row: 3 }
+  - { key: degrees, name: Degrees, top: 6, rows: 2, label_row: 6 }
+items:
+  - id: cv-exp-anthropic
+    lane: industry
+    row: 0
+    title: "Member of Technical Staff, Frontier Red Team"
+    org: "Anthropic"
+    dates: "July 2024 to Present"
+    start: 2024.50
+    end: present
+    label: "Anthropic"
+    side: inside
+    rail: "Member of Technical Staff, Anthropic"
+  - id: cv-exp-cmu
+    lane: research
+    row: 1
+    title: "PhD Researcher, CyLab"
+    org: "Carnegie Mellon University"
+    dates: "Fall 2019 to 2024"
+    start: 2019.70
+    end: 2024.40
+    label: "PhD, Carnegie Mellon CyLab"
+    side: inside
+    rail: "PhD Researcher, CyLab, Carnegie Mellon"
+  - id: cv-edu-msml
+    lane: degrees
+    row: 6
+    title: "M.S. in Machine Learning"
+    org: "Carnegie Mellon University"
+    dates: "2024"
+    at: 2024.40
+    label: "M.S. Machine Learning"
+    side: left
+    rail: "M.S. in Machine Learning, Carnegie Mellon"
+  - id: cv-exp-google
+    lane: research
+    row: 2
+    title: "Student Researcher"
+    org: "Google AI"
+    dates: "Summer 2022"
+    start: 2022.45
+    end: 2022.65
+    label: "Google AI"
+    side: right
+    rail: "Student Researcher, Google AI"
+  - id: cv-exp-mitll
+    lane: research
+    row: 2
+    title: "Summer Intern"
+    org: "Massachusetts Institute of Technology Lincoln Laboratory"
+    dates: "Summer 2021"
+    start: 2021.45
+    end: 2021.65
+    label: "MIT Lincoln Lab"
+    side: left
+    rail: "Summer Intern, MIT Lincoln Laboratory"
+  - id: cv-exp-dodrd
+    lane: military
+    row: 3
+    title: "Deep Learning Researcher"
+    org: "Department of Defense (DoD) Research Directorate (RD)"
+    dates: "Spring 2017 to Fall 2019"
+    start: 2017.20
+    end: 2019.90
+    label: "DoD Research Directorate"
+    side: right
+    rail: "Deep Learning Researcher, DoD RD"
+  - id: cv-exp-jaic
+    lane: military
+    row: 4
+    title: "Technical Project Lead"
+    org: "DoD Joint Artificial Intelligence Center"
+    dates: "Fall 2018 to Spring 2019"
+    start: 2018.70
+    end: 2019.40
+    label: "DoD JAIC"
+    side: right
+    rail: "Technical Project Lead, DoD JAIC"
+  - id: cv-exp-ccr
+    lane: military
+    row: 5
+    title: "Machine Learning Researcher"
+    org: "Center for Communications Research La Jolla"
+    dates: "Summer 2018"
+    start: 2018.45
+    end: 2018.65
+    label: "CCR La Jolla"
+    side: right
+    rail: "Machine Learning Researcher, CCR La Jolla"
+  - id: cv-exp-afrt
+    lane: military
+    row: 4
+    title: "Rapid Capability Scripter"
+    org: "Air Force Red Team (57th Information Aggressor Squadron), US Air Force"
+    dates: "Winter 2017/2018"
+    start: 2017.92
+    end: 2018.17
+    label: "Air Force Red Team"
+    side: left
+    rail: "Rapid Capability Scripter, Air Force Red Team"
+  - id: cv-edu-msis
+    lane: degrees
+    row: 7
+    title: "M.S. in Information Security"
+    org: "Carnegie Mellon University, Information Networking Institute"
+    dates: "2016"
+    at: 2016.40
+    label: "M.S. Information Security"
+    side: right
+    rail: "M.S. in Information Security, Carnegie Mellon"
+  - id: cv-exp-jpl
+    lane: research
+    row: 2
+    title: "Cyber Security Intern"
+    org: "NASA Jet Propulsion Laboratory"
+    dates: "Summer 2015"
+    start: 2015.45
+    end: 2015.65
+    label: "NASA JPL"
+    side: right
+    rail: "Cyber Security Intern, NASA JPL"
+  - id: cv-edu-bs
+    lane: degrees
+    row: 7
+    title: "B.S. in Computer Science"
+    org: "United States Air Force Academy"
+    dates: "2014"
+    at: 2014.40
+    label: "B.S."
+    side: right
+    rail: "B.S. in Computer Science, US Air Force Academy"
