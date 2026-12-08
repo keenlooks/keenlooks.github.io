@@ -25,3 +25,10 @@ _tests/
 
 # Local-only compose override (maps the site to 127.0.0.1:4010 on this Mac; never committed)
 docker-compose.override.yml
+
+# Local outputs that must never be published (2026-12-07 audit): the chat bot's generated context
+# (CI regenerates it on every push) and stray logs and error dumps in the repo root
+/claude_context.json
+/claude_context.txt
+/errs*.json
+/*.log

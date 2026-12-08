@@ -69,7 +69,9 @@ jobs:
           
           # Verify configuration
           echo "Testing Wrangler configuration..."
-          wrangler whoami || true
+          # Output hidden on purpose: `wrangler whoami` prints the Cloudflare login address, and the logs
+          # of a public repo are readable by any signed-in GitHub user (2026-12-07 audit).
+          wrangler whoami >/dev/null 2>&1 || echo "wrangler whoami failed (the deploy step will report the reason)"
           
       - name: Update and deploy Worker
         env:

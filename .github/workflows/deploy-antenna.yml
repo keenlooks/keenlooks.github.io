@@ -68,7 +68,9 @@ jobs:
           wrangler --version
 
       - name: Verify Wrangler sees the account (same check as the chat widget deploy)
-        run: wrangler whoami
+        # Output hidden on purpose: `wrangler whoami` prints the Cloudflare login address, and the logs
+        # of a public repo are readable by any signed-in GitHub user (2026-12-07 audit).
+        run: wrangler whoami >/dev/null 2>&1 || { echo "wrangler could not authenticate"; exit 1; }
 
       - name: Ensure the OBS_KV namespace exists
         id: kv
