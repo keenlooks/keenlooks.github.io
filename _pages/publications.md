@@ -38,7 +38,7 @@ Not peer-reviewed; published on [Anthropic's Frontier Red Team blog](https://www
     <a class="report__fig" aria-hidden="true" tabindex="-1" href="https://www.anthropic.com/research/exploit-evals"><img src="{{ base_path }}/images/pub-figures/exploit-evals.png" alt="" loading="lazy"></a>
     <div class="report__body">
       <a href="https://www.anthropic.com/research/exploit-evals"><b>Measuring LLMs' Ability to Develop Exploits</b></a> <span class="report__year">2026</span>
-      <p>Benchmarks (ExploitBench, ExploitGym, SCONE-bench) for measuring how well frontier models build end-to-end software and smart-contract exploits.</p>
+      <p>Measures how well Mythos Preview and other frontier models build end-to-end software exploits, on academic benchmarks such as ExploitBench (run in collaboration with its authors).</p>
     </div>
   </div>
 

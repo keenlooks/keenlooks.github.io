@@ -1,11 +1,25 @@
 <!-- start custom analytics snippet -->
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.tracking_id }}"></script>
+<!-- Global site tag (gtag.js) - Google Analytics. Not loaded at all when the browser sends Global Privacy Control or Do Not Track. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', '{{ site.analytics.google.tracking_id }}');
+  (function () {
+    /* Inline script: block comments only (the production build strips newlines). ES5 only. */
+    var id = '{{ site.analytics.google.tracking_id }}';
+    var n = window.navigator || {};
+    var optOut = n.globalPrivacyControl === true || n.doNotTrack === '1' || window.doNotTrack === '1' || n.msDoNotTrack === '1';
+    if (optOut) {
+      /* Honor the signal: no request to Google, analytics disabled, gtag a harmless no-op. */
+      window['ga-disable-' + id] = true;
+      window.gtag = function () {};
+      return;
+    }
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    (document.head || document.getElementsByTagName('head')[0] || document.documentElement).appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  })();
 </script>
 <!-- end custom analytics snippet -->

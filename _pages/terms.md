@@ -15,7 +15,7 @@ The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP a
 
 ## Google Analytics
 
-I use Google Analytics (GA4) to see which pages people visit and roughly where visitors come from. It sets first-party cookies and sends page views and basic device information to Google; I see only aggregate reports, not individual visitors. Google's handling of this data is described in the [Google Privacy Policy](https://policies.google.com/privacy). You can block it with your browser's tracking protection, a content blocker, or Google's [opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+I use Google Analytics (GA4) to see which pages people visit and roughly where visitors come from. It sets first-party cookies and sends page views and basic device information to Google; I see only aggregate reports, not individual visitors. Google's handling of this data is described in the [Google Privacy Policy](https://policies.google.com/privacy). When your browser sends a Global Privacy Control or Do Not Track signal, the analytics script is not loaded at all. You can block it with your browser's tracking protection, a content blocker, or Google's [opt-out add-on](https://tools.google.com/dlpage/gaoptout).
 
 ## The research chat
 
